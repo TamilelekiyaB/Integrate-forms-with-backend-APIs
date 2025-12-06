@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Form Integration with Backend API</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Full Stack Form Integration</h1>
+            <p>Connect forms with backend APIs, handle responses, and show user feedback</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2 class="section-title"><i class="fas fa-edit"></i> User Registration Form</h2>
+                
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready to submit form</span>
+                </div>
+                
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <option value="">Select a country</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="AU">Australia</option>
+                            <option value="IN">India</option>
+                            <option value="DE">Germany</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Subscription Plan <span class="required">*</span></label>
+                        <div class="subscription-plans">
+                            <div class="plan-option">
+                                <input type="radio" class="plan-radio" id="free-plan" name="subscription" value="free" checked>
+                                <label class="plan-label" for="free-plan">
+                                    <span class="plan-name">Free</span>
+                                    <span class="plan-price">$0/month</span>
+                                    <div class="plan-features">
+                                        <div>Basic features</div>
+                                        <div>1 GB storage</div>
+                                        <div>Community support</div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="plan-option">
+                                <input type="radio" class="plan-radio" id="pro-plan" name="subscription" value="pro">
+                                <label class="plan-label" for="pro-plan">
+                                    <span class="plan-name">Pro</span>
+                                    <span class="plan-price">$19/month</span>
+                                    <div class="plan-features">
+                                        <div>All features</div>
+                                        <div>50 GB storage</div>
+                                        <div>Priority support</div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="plan-option">
+                                <input type="radio" class="plan-radio" id="enterprise-plan" name="subscription" value="enterprise">
+                                <label class="plan-label" for="enterprise-plan">
+                                    <span class="plan-name">Enterprise</span>
+                                    <span class="plan-price">$99/month</span>
+                                    <div class="plan-features">
+                                        <div>Custom solutions</div>
+                                        <div>Unlimited storage</div>
+                                        <div>24/7 support</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Methods Section (Initially Hidden) -->
+                    <div class="payment-section" id="paymentSection">
+                        <h3 class="payment-title">
+                            <i class="fas fa-credit-card"></i> Payment Information
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label>Select Payment Method <span class="required">*</span></label>
+                            <div class="payment-methods" id="paymentMethods">
+                                <div class="payment-method" data-method="credit-card">
+                                    <div class="payment-icon">
+                                        <i class="fas fa-credit-card" style="color: #2575fc;"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <div class="payment-name">Credit/Debit Card</div>
+                                        <div class="payment-desc">Pay with Visa, MasterCard, or American Express</div>
+                                    </div>
+                                    <i class="fas fa-check-circle check-icon"></i>
+                                </div>
+                                
+                                <div class="payment-method" data-method="paypal">
+                                    <div class="payment-icon">
+                                        <i class="fab fa-paypal" style="color: #003087;"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <div class="payment-name">PayPal</div>
+                                        <div class="payment-desc">Fast and secure payment with PayPal</div>
+                                    </div>
+                                    <i class="fas fa-check-circle check-icon"></i>
+                                </div>
+                                
+                                <div class="payment-method" data-method="bank-transfer">
+                                    <div class="payment-icon">
+                                        <i class="fas fa-university" style="color: #6a11cb;"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <div class="payment-name">Bank Transfer</div>
+                                        <div class="payment-desc">Direct bank transfer (3-5 business days)</div>
+                                    </div>
+                                    <i class="fas fa-check-circle check-icon"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Details (Initially Hidden) -->
+                            <div class="card-fields" id="cardFields">
+                                <div class="form-group full-width">
+                                    <label for="cardNumber">Card Number</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cardExpiry">Expiry Date</label>
+                                    <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cardCVC">CVC</label>
+                                    <input type="text" id="cardCVC" name="cardCVC" placeholder="123">
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="cardName">Name on Card</label>
+                                    <input type="text" id="cardName" name="cardName" placeholder="John Doe">
+                                </div>
+                            </div>
+                            
+                            <!-- PayPal Notice -->
+                            <div class="payment-notice" id="paypalNotice">
+                                <p><i class="fab fa-paypal"></i> You will be redirected to PayPal to complete your payment after submitting the form.</p>
+                            </div>
+                            
+                            <!-- Bank Transfer Notice -->
+                            <div class="payment-notice" id="bankNotice">
+                                <p><i class="fas fa-university"></i> Bank account details will be sent to your email after registration.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comments">Additional Comments</label>
+                        <textarea id="comments" name="comments" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the Terms & Conditions
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Registration
+                    </button>
+                </form>
+                
+                <!-- Feedback Container -->
+                <div class="feedback-container" id="feedbackContainer">
+                    <!-- Feedback messages will appear here -->
+                </div>
+            </section>
+            
+            <!-- API Interaction Section -->
+            <section class="api-section">
+                <h2 class="section-title"><i class="fas fa-server"></i> Backend API Integration</h2>
+                
+                <div class="api-info">
+                    <h3>Mock Backend API Simulation</h3>
+                    <p>This demo simulates a real backend API with the following endpoints:</p>
+                    <ul class="api-endpoints">
+                        <li><strong>POST /api/register</strong> - User registration endpoint</li>
+                        <li><strong>Response delay:</strong> 1.5 seconds to simulate real API call</li>
+                        <li><strong>Success rate:</strong> 80% (randomly fails to demonstrate error handling)</li>
+                        <li><strong>New:</strong> Payment method integration for paid plans</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiEndpoint">API Endpoint</label>
+                    <input type="text" id="apiEndpoint" value="https://api.example.com/register" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>HTTP Method</label>
+                    <div class="api-buttons">
+                        <button type="button" class="btn api-btn" id="testGetBtn">
+                            <i class="fas fa-download"></i> Test GET Request
+                        </button>
+                        <button type="button" class="btn api-btn" id="testPostBtn">
+                            <i class="fas fa-upload"></i> Test POST Request
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="api-response">
+                    <h3>API Response</h3>
+                    <pre id="apiResponse">No request made yet. Submit the form or test the API buttons above.</pre>
+                </div>
+            </section>
+        </div>
+        
+        <div class="form-footer">
+            <p>Full Stack Web Development - Task 1: Integrate forms with backend APIs</p>
+            <p>Now with conditional payment methods based on subscription plan!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

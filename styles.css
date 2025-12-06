@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.form-section, .api-section {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 550px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: #2575fc;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: #6a11cb;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.required {
+    color: #e74c3c;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #6a11cb;
+    box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.api-btn {
+    width: auto;
+    padding: 10px 20px;
+}
+
+.api-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Checkbox Label */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Status Indicator */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ccc;
+}
+
+.status-dot.active {
+    background-color: #2ecc71;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* Feedback Messages */
+.feedback-container {
+    margin-top: 30px;
+    min-height: 100px;
+}
+
+.feedback-message {
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.success {
+    background-color: #e7f7ef;
+    border-left: 5px solid #2ecc71;
+    color: #27ae60;
+}
+
+.error {
+    background-color: #fdecea;
+    border-left: 5px solid #e74c3c;
+    color: #c0392b;
+}
+
+.loading {
+    background-color: #e8f4fc;
+    border-left: 5px solid #3498db;
+    color: #2980b9;
+}
+
+.feedback-icon {
+    font-size: 24px;
+}
+
+/* API Info Section */
+.api-info {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2575fc;
+}
+
+.api-info h3 {
+    color: #2575fc;
+    margin-bottom: 10px;
+}
+
+.api-endpoints {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.api-endpoints li {
+    margin-bottom: 8px;
+}
+
+/* API Response Display */
+.api-response {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e1e1e1;
+}
+
+.api-response h3 {
+    color: #6a11cb;
+    margin-bottom: 10px;
+}
+
+pre {
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Subscription Plans */
+.subscription-plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.plan-option {
+    flex: 1;
+    min-width: 120px;
+}
+
+.plan-radio {
+    display: none;
+}
+
+.plan-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    background: white;
+    height: 100%;
+}
+
+.plan-label:hover {
+    border-color: #6a11cb;
+    transform: translateY(-3px);
+}
+
+.plan-radio:checked + .plan-label {
+    border-color: #2575fc;
+    background: linear-gradient(to bottom right, rgba(37, 117, 252, 0.1), white);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.2);
+}
+
+.plan-name {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.plan-price {
+    font-size: 16px;
+    color: #6a11cb;
+    font-weight: 600;
+}
+
+.plan-features {
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.plan-features div {
+    margin-bottom: 5px;
+}
+
+/* Payment Methods Section */
+.payment-section {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s ease;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 0;
+    margin-top: 0;
+}
+
+.payment-section.visible {
+    max-height: 400px;
+    opacity: 1;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e1e1e1;
+}
+
+.payment-title {
+    color: #2575fc;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.payment-method:hover {
+    border-color: #6a11cb;
+}
+
+.payment-method.selected {
+    border-color: #2575fc;
+    background-color: rgba(37, 117, 252, 0.05);
+}
+
+.payment-icon {
+    font-size: 28px;
+    width: 40px;
+    text-align: center;
+}
+
+.payment-details {
+    flex: 1;
+}
+
+.payment-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.payment-desc {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.check-icon {
+    color: #2ecc71;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Card Fields */
+.card-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+    display: none;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* Payment Notices */
+.payment-notice {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    display: none;
+}
+
+#paypalNotice {
+    background-color: #e8f4fc;
+}
+
+#bankNotice {
+    background-color: #f0f7ff;
+}
+
+.payment-notice p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Footer */
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: white;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.form-footer p {
+    margin-bottom: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .form-section, .api-section {
+        max-width: 100%;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .subscription-plans {
+        flex-direction: column;
+    }
+    
+    .card-fields {
+        grid-template-columns: 1fr;
+    }
+    
+    .full-width {
+        grid-column: span 1;
+    }
+    
+    .api-buttons {
+        flex-direction: column;
+    }
+    
+    .api-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .form-section, .api-section {
+        padding: 20px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
